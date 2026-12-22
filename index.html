@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jassy Braids & Nails — Serviços e preços</title>
+<meta name="description" content="Serviços e preços do salão Jassy Braids & Nails, em Quelimane.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ====== CORES DA MARCA (podes mudar aqui) ====== */
+  :root{
+    --cafe:#3a2316;
+    --cafe2:#5a3925;
+    --caramelo:#b07a45;
+    --claro:#e8bd88;
+    --areia:#f4ebe0;
+    --texto:#2b1d14;
+    --suave:#7a6a5d;
+    --linha:#e6d9c8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Poppins',sans-serif;background:var(--areia);color:var(--texto);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+
+  /* ---------- Topo ---------- */
+  .capa{background:radial-gradient(circle at 88% 12%,rgba(176,122,69,.45),transparent 46%),radial-gradient(circle at 5% 100%,rgba(176,122,69,.25),transparent 40%),linear-gradient(135deg,#2b190f,#4a2e1d);color:#fff;overflow:hidden}
+  .capa-in{max-width:980px;margin:0 auto;padding:56px 22px 76px;animation:entra .8s ease both}
+  @keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .rot{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--claro);font-weight:500}
+  .marca{font-family:'Great Vibes',cursive;font-size:clamp(78px,24vw,130px);line-height:1;margin-top:8px;color:#fbefdc}
+  .sub{font-weight:600;font-size:clamp(15px,4.4vw,22px);letter-spacing:.34em;text-transform:uppercase;margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:9px 16px;border-radius:30px;font-size:13px;color:#fff;text-decoration:none}
+  a.chip:hover{background:rgba(255,255,255,.22)}
+
+  /* ---------- Navegação ---------- */
+  .nav{position:sticky;top:0;z-index:10;background:rgba(244,235,224,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+  .nav-in{display:flex;gap:10px;overflow-x:auto;padding:14px 22px;max-width:980px;margin:0 auto;scrollbar-width:none}
+  .nav-in::-webkit-scrollbar{display:none}
+  .cat{flex:none;border:1px solid var(--linha);background:#fff;color:var(--texto);padding:10px 22px;border-radius:30px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:.2s}
+  .cat:hover{border-color:var(--caramelo)}
+  .cat.ativa{background:var(--cafe);border-color:var(--cafe);color:#fff}
+
+  main{max-width:980px;margin:0 auto;padding:6px 22px 140px}
+  .titulo-cat{font-weight:700;font-size:32px;line-height:1.1;margin:54px 0 8px;scroll-margin-top:80px}
+  .titulo-cat::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--caramelo);margin-bottom:14px}
+  .grupo{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--caramelo);margin:34px 0 14px}
+
+  /* ---------- Serviços sem fotos, com a escrita em destaque ---------- */
+  .painel{background:linear-gradient(135deg,var(--cafe),var(--cafe2));color:#fff;border-radius:20px;padding:4px 26px;box-shadow:0 14px 34px rgba(58,35,22,.25);position:relative;overflow:hidden;margin-bottom:6px}
+  .painel::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(232,189,136,.12);pointer-events:none}
+  .linha-d{display:flex;align-items:center;gap:14px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.14);text-decoration:none;color:inherit;position:relative;z-index:1}
+  .linha-d:last-child{border-bottom:none}
+  .linha-d .corpo{flex:1;min-width:0}
+  .linha-d .nome{display:block;font-weight:700;font-size:clamp(18px,4.8vw,25px);line-height:1.2;transition:color .2s}
+  .linha-d:hover .nome{color:var(--claro)}
+  .linha-d .desc{display:block;color:rgba(255,255,255,.72);font-size:13px;font-weight:300;margin-top:5px}
+  .linha-d .preco-g{font-weight:700;font-size:clamp(17px,4.6vw,24px);color:var(--claro);white-space:nowrap}
+  .linha-d .preco-g small{font-size:.5em;font-weight:500;margin-left:4px;letter-spacing:.06em}
+  .linha-d .preco-g em{font-size:13px;font-weight:300;font-style:normal;color:rgba(255,255,255,.72)}
+  .linha-d .seta{color:var(--claro);font-size:26px;line-height:1}
+
+  .faixa{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(135deg,var(--cafe),var(--cafe2));color:#fff;border-radius:18px;padding:22px 24px;margin:36px 0 20px;box-shadow:0 12px 30px rgba(58,35,22,.22);position:relative;overflow:hidden}
+  .faixa::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(232,189,136,.13)}
+  .faixa .t{font-weight:700;font-size:clamp(20px,5.4vw,27px);line-height:1.2;position:relative;z-index:1}
+  .faixa .p{font-weight:700;font-size:clamp(24px,6.6vw,34px);color:var(--claro);white-space:nowrap;position:relative;z-index:1}
+  .faixa .p small{font-size:.45em;font-weight:500;margin-left:5px;letter-spacing:.06em}
+
+  /* ---------- Cartões com fotos ---------- */
+  .grade{display:grid;grid-template-columns:1fr;gap:22px}
+  @media(min-width:720px){.grade{grid-template-columns:1fr 1fr;gap:26px}}
+  .cartao{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(58,35,22,.08);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+  .cartao:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(58,35,22,.16)}
+  .moldura{position:relative}
+  .galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .galeria::-webkit-scrollbar{display:none}
+  .foto{flex:none;width:100%;aspect-ratio:4/3;scroll-snap-align:center;object-fit:cover;cursor:zoom-in}
+  .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(150deg,#f1e4d2,#e4d0b8);cursor:default}
+  .ph .mono{font-family:'Great Vibes',cursive;font-size:78px;line-height:1;color:var(--caramelo);opacity:.8}
+  .ph small{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--suave)}
+  .moldura.tem::after{content:"⤢";position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(58,35,22,.75);color:#fff;display:grid;place-items:center;font-size:16px;pointer-events:none}
+  .pontos{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+  .pontos i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 3px rgba(0,0,0,.35)}
+  .pontos i.on{background:#fff;width:20px;border-radius:4px}
+  .detalhes{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+  .linha{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .detalhes h3{font-weight:600;font-size:18px;line-height:1.3}
+  .preco{flex:none;background:#f6e9d7;color:#7a4a22;font-weight:600;font-size:14px;padding:5px 13px;border-radius:20px;white-space:nowrap}
+  .preco.consulta{background:#f0ebe4;color:var(--suave);font-weight:400}
+  .detalhes p{color:var(--suave);font-size:14px;font-weight:300;margin:10px 0 0}
+  .detalhes p:empty{display:none}
+  .detalhes .btn{margin-top:18px}
+  .btn{align-self:flex-start;display:inline-block;background:var(--cafe);color:#fff;padding:12px 28px;border-radius:30px;font-size:13px;font-weight:500;text-decoration:none;transition:.2s}
+  .btn:hover{background:var(--caramelo)}
+
+  .mais{text-align:center;background:#fff;border-radius:20px;box-shadow:0 6px 22px rgba(58,35,22,.08);margin-top:60px;padding:40px 22px}
+  .mais h3{font-weight:700;font-size:26px}
+  .mais p{color:var(--suave);font-weight:300;margin:6px 0 22px}
+
+  /* ---------- Rodapé ---------- */
+  footer{background:var(--cafe);color:#fff;text-align:center;padding:50px 22px 120px;font-size:14px}
+  footer .marca-p{font-family:'Great Vibes',cursive;font-size:56px;line-height:1;color:#fbefdc}
+  footer .sub{font-size:12px;margin-top:2px}
+  footer p{opacity:.8;margin:5px 0;font-weight:300}
+  footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+  .credito{margin-top:28px;font-size:10px!important;letter-spacing:.2em;text-transform:uppercase;opacity:.45!important}
+
+  /* ---------- Botão redondo do WhatsApp ---------- */
+  .whats{position:fixed;right:18px;bottom:22px;z-index:20;display:flex;align-items:center;gap:12px;text-decoration:none}
+  .whats .dica{background:#fff;color:var(--texto);font-size:13px;font-weight:600;padding:11px 18px;border-radius:26px;box-shadow:0 8px 24px rgba(0,0,0,.18);white-space:nowrap;opacity:0;transform:translateX(12px);transition:.4s;pointer-events:none}
+  .whats.mostra .dica,.whats:hover .dica{opacity:1;transform:none}
+  .whats .bola{position:relative;width:64px;height:64px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.45);transition:transform .2s}
+  .whats:hover .bola{transform:scale(1.08)}
+  .whats .bola::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pulsa 2.4s ease-out infinite}
+  @keyframes pulsa{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+  .whats svg{width:32px;height:32px;fill:#fff}
+
+  /* ---------- Animação ao aparecer ---------- */
+  .rev{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .rev.vis{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.capa-in{animation:none}.whats .bola::after{animation:none}}
+
+  /* ---------- Fotos em ecrã grande ---------- */
+  .lb{position:fixed;inset:0;background:rgba(18,10,6,.97);z-index:50;display:none;flex-direction:column}
+  .lb.on{display:flex}
+  .lb-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .lb-track::-webkit-scrollbar{display:none}
+  .lb-slide{flex:none;width:100%;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:64px 10px 60px}
+  .lb-slide img{max-width:100%;max-height:100%;object-fit:contain}
+  .lb-x{position:absolute;top:10px;right:12px;z-index:2;width:44px;height:44px;border:none;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+  .lb-seta{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:46px;height:46px;border:none;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+  .lb-prev{left:12px}.lb-next{right:12px}
+  .lb-info{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#fff;font-size:12px;letter-spacing:.15em;opacity:.85;pointer-events:none}
+  .lb-info b{display:block;font-size:17px;letter-spacing:0;font-weight:600;margin-bottom:2px}
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <div class="capa-in">
+    <div class="rot">Serviços e preços</div>
+    <div class="marca">Jassy</div>
+    <div class="sub">Braids &amp; Nails</div>
+    <div class="chips">
+      <span class="chip">📍 Quelimane · Brandão</span>
+      <a class="chip" id="chipTel" href="#">📞 </a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav"><div class="nav-in" id="categorias"></div></nav>
+<main id="catalogo"></main>
+
+<footer>
+  <div class="marca-p">Jassy</div>
+  <div class="sub">Braids &amp; Nails</div>
+  <p style="margin-top:20px">Brandão · Quelimane</p>
+  <p id="telefones"></p>
+  <p class="credito">Catálogo digital criado por Fernando</p>
+</footer>
+
+<a class="whats" id="whatsGeral" href="#" target="_blank" rel="noopener" aria-label="Marcar pelo WhatsApp">
+  <span class="dica">Marcar pelo WhatsApp</span>
+  <span class="bola">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </span>
+</a>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="lb-x" id="lbX" aria-label="Fechar">&times;</button>
+  <button class="lb-seta lb-prev" id="lbPrev" aria-label="Anterior">&#8249;</button>
+  <button class="lb-seta lb-next" id="lbNext" aria-label="Seguinte">&#8250;</button>
+  <div class="lb-track" id="lbTrack"></div>
+  <div class="lb-info" id="lbInfo"></div>
+</div>
+
+<script>
+/* ====================================================
+   DADOS DO SALÃO — é só mexer aqui
+
+   • preco: escreve, por exemplo, "500 MT". Se deixares "" aparece "Preço a consultar".
+   • fotos: nomes dos ficheiros que puseste na pasta do serviço (indicada em "pasta",
+     dentro de /fotos). Ex: fotos:["1.jpg","2.jpg","3.jpg"]
+   • grupoDestaque:true -> o título do grupo (ex.: "Tranças com cabelo 150 MT") aparece numa faixa grande.
+   • semFotos:true -> serviço sem fotos: aparece numa lista escura, com o nome e o preço em destaque.
+   • Para acrescentar um serviço novo: copia um bloco { ... }, muda o nome e o preço,
+     e cria a pasta nova dentro de fotos/.
+   ==================================================== */
+const NOME_SALAO = "Jassy Braids & Nails";
+const WHATSAPP = "258879109121"; // número com indicativo, sem +
+const TELEFONES = [
+  { texto:"+258 87 910 9121", numero:"+258879109121" },
+];
+
+const servicos = [
+  /* ---------- TRANÇAS ---------- */
+  { categoria:"Tranças", grupo:"Tranças com cabelo 150 MT", grupoDestaque:true, nome:"Tranças simples", pasta:"trancas/simples",
+    preco:"200 MT", descricao:"", fotos:["1.jpg","2.jpg"] },
+  { categoria:"Tranças", grupo:"Tranças com cabelo 150 MT", nome:"Tranças com cacho na ponta", pasta:"trancas/cacho-na-ponta",
+    preco:"250 – 300 MT", descricao:"Média 250 MT · Comprida 300 MT", fotos:["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg"] },
+  { categoria:"Tranças", grupo:"Tranças com cabelo 150 MT", nome:"Tranças com cachos", pasta:"trancas/com-cachos",
+    preco:"300 – 350 MT", descricao:"Curtas 300 MT · Compridas 350 MT", fotos:["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg"] },
+
+  { categoria:"Tranças", grupo:"Rasta", nome:"Rasta simples", pasta:"trancas/rasta-simples",
+    preco:"250 – 300 MT", descricao:"Curtas 250 MT · Compridas 300 MT", fotos:["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"] },
+  { categoria:"Tranças", grupo:"Rasta", nome:"Rasta com cachos", pasta:"trancas/rasta-com-cachos",
+    preco:"300 – 350 MT", descricao:"Curtas 300 MT · Compridas 350 MT", fotos:["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg"] },
+
+  { categoria:"Tranças", grupo:"Outros serviços de tranças", nome:"Passion twist", pasta:"trancas/passion-twist",
+    preco:"300 – 400 MT", descricao:"Curtas 300 MT · Compridas 400 MT", fotos:["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg"] },
+  { categoria:"Tranças", grupo:"Outros serviços de tranças", nome:"Natural twist", pasta:"trancas/natural-twist",
+    preco:"400 – 500 MT", descricao:"Curtas 400 MT · Compridas 500 MT", fotos:["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"] },
+  { categoria:"Tranças", grupo:"Outros serviços de tranças", nome:"Selfie", pasta:"trancas/selfie",
+    preco:"300 MT", descricao:"", fotos:["1.jpg","2.jpg","3.jpg"] },
+  { categoria:"Tranças", grupo:"Outros serviços de tranças", nome:"Crochet", pasta:"trancas/crochet",
+    preco:"350 MT", descricao:"", fotos:["1.jpg","2.jpg"] },
+  { categoria:"Tranças", grupo:"Outros serviços de tranças", nome:"Fitagem", pasta:"trancas/fitagem",
+    preco:"300 MT", descricao:"", fotos:["1.jpg"] },
+  { categoria:"Tranças", grupo:"Outros serviços de tranças", nome:"Twist (material incluso)", pasta:"trancas/twist",
+    preco:"300 MT", descricao:"Material incluído.", fotos:["1.jpg","2.jpg"] },
+  { categoria:"Tranças", grupo:"Outros serviços de tranças", nome:"Microlocs", pasta:"trancas/microlocs",
+    preco:"300 MT", descricao:"", fotos:["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"] },
+
+  /* ---------- UNHAS ---------- */
+  { categoria:"Unhas", nome:"Unhas de gel", pasta:"unhas/gel",
+    preco:"450 MT", descricao:"Unhas em gel.", fotos:["1.jpg","2.jpg"] },
+  { categoria:"Unhas", nome:"Unhas de massa", pasta:"unhas/massa",
+    preco:"350 MT", descricao:"Unhas em acrílico (massa).", fotos:["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"] },
+  { categoria:"Unhas", nome:"Unha de gelish", pasta:"unhas/gelish",
+    preco:"300 MT", descricao:"Aplicação de gelish.", fotos:["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg"] },
+  { categoria:"Unhas", nome:"Overlay", pasta:"unhas/overlay",
+    preco:"300 MT", descricao:"Camada de reforço sobre a unha natural.", fotos:["1.jpg"] },
+  { categoria:"Unhas", nome:"Unhas simples com base de vidro", pasta:"unhas/simples-base-vidro",
+    preco:"200 MT", descricao:"Unhas simples com base de vidro.", fotos:["1.jpg"] },
+  { categoria:"Unhas", nome:"Unhas no pé", pasta:"unhas/pe",
+    preco:"250 MT", descricao:"Unhas dos pés.", fotos:["1.jpg"] },
+  { categoria:"Unhas", grupo:"Extras", nome:"Pintar base de vidro", pasta:"unhas/pintar-base-vidro",
+    preco:"100 MT", descricao:"", fotos:["1.jpg"] },
+];
+
+/* ====== A partir daqui não precisas de mexer ====== */
+const linkWhats = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+const msgServico = s => `Olá! Vi o catálogo da ${NOME_SALAO} e quero marcar: ${s.nome}${s.preco?" ("+s.preco+")":""}`;
+
+document.getElementById("whatsGeral").href = linkWhats(`Olá! Vi o catálogo da ${NOME_SALAO} e quero marcar um serviço.`);
+document.getElementById("telefones").innerHTML = TELEFONES.map(t=>`<a href="tel:${t.numero}">${t.texto}</a>`).join("&nbsp;&nbsp;·&nbsp;&nbsp;");
+const chipTel=document.getElementById("chipTel");
+chipTel.href="tel:"+TELEFONES[0].numero; chipTel.textContent="📞 "+TELEFONES[0].texto;
+
+/* dica do botão do WhatsApp: aparece uns segundos e desaparece */
+const wb=document.getElementById("whatsGeral");
+setTimeout(()=>wb.classList.add("mostra"),1500);
+setTimeout(()=>wb.classList.remove("mostra"),7000);
+
+/* animação ao aparecer */
+const obs = "IntersectionObserver" in window
+  ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("vis"); obs.unobserve(e.target); } }),{threshold:.08})
+  : null;
+function revelar(el){ el.classList.add("rev"); if(obs) obs.observe(el); else el.classList.add("vis"); }
+
+function placeholder(){
+  const d=document.createElement("div");
+  d.className="foto ph";
+  d.innerHTML=`<span class="mono">J</span><small>Fotos em breve</small>`;
+  return d;
+}
+function criarFoto(servico,ficheiro,k){
+  const img=document.createElement("img");
+  img.className="foto"; img.loading="lazy"; img.alt=servico.nome;
+  img.src=`fotos/${servico.pasta}/${ficheiro}`;
+  img.onerror=()=>img.replaceWith(placeholder());
+  img.onclick=()=>abrirLb(servico.nome, servico.fotos.map(x=>`fotos/${servico.pasta}/${x}`), k);
+  return img;
+}
+
+/* ===== Fotos em ecrã grande ===== */
+const lb=document.getElementById("lb"), lbTrack=document.getElementById("lbTrack"), lbInfo=document.getElementById("lbInfo");
+let lbNome="", lbTotal=0;
+function lbAtualizar(){
+  const n=Math.round(lbTrack.scrollLeft/lbTrack.clientWidth)+1;
+  lbInfo.innerHTML=`<b>${lbNome}</b>${lbTotal>1?n+" / "+lbTotal:""}`;
+}
+function abrirLb(nome,fotos,i){
+  lbNome=nome; lbTotal=fotos.length;
+  lbTrack.innerHTML=fotos.map(f=>`<div class="lb-slide"><img src="${f}" alt="${nome}"></div>`).join("");
+  lb.classList.add("on"); lb.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  document.getElementById("lbPrev").style.display=document.getElementById("lbNext").style.display=fotos.length>1?"":"none";
+  lbTrack.style.scrollBehavior="auto";
+  lbTrack.scrollLeft=i*lbTrack.clientWidth;
+  lbTrack.style.scrollBehavior="";
+  lbAtualizar();
+}
+function fecharLb(){
+  lb.classList.remove("on"); lb.setAttribute("aria-hidden","true");
+  document.body.style.overflow=""; lbTrack.innerHTML="";
+}
+lbTrack.addEventListener("scroll",lbAtualizar);
+lbTrack.addEventListener("click",e=>{ if(e.target.classList.contains("lb-slide")) fecharLb(); });
+document.getElementById("lbX").onclick=fecharLb;
+document.getElementById("lbPrev").onclick=()=>lbTrack.scrollBy({left:-lbTrack.clientWidth,behavior:"smooth"});
+document.getElementById("lbNext").onclick=()=>lbTrack.scrollBy({left:lbTrack.clientWidth,behavior:"smooth"});
+addEventListener("keydown",e=>{
+  if(!lb.classList.contains("on")) return;
+  if(e.key==="Escape") fecharLb();
+  if(e.key==="ArrowRight") document.getElementById("lbNext").click();
+  if(e.key==="ArrowLeft") document.getElementById("lbPrev").click();
+});
+
+/* ===== Construção da página ===== */
+function linhaPainel(s){
+  const a=document.createElement("a");
+  a.className="linha-d"; a.href=linkWhats(msgServico(s)); a.target="_blank"; a.rel="noopener";
+  const num=(s.preco||"").replace(/\s*MT\s*$/i,"");
+  a.innerHTML=`<span class="corpo"><span class="nome">${s.nome}</span>${s.descricao?`<span class="desc">${s.descricao}</span>`:""}</span>
+    <span class="preco-g">${s.preco?num+"<small>MT</small>":"<em>Preço a consultar</em>"}</span><span class="seta">›</span>`;
+  return a;
+}
+function cartao(s){
+  const card=document.createElement("div");
+  card.className="cartao";
+  const fotos=s.fotos||[];
+  const moldura=document.createElement("div");
+  moldura.className="moldura"+(fotos.length?" tem":"");
+  const gal=document.createElement("div");
+  gal.className="galeria";
+  if(fotos.length) fotos.forEach((f,k)=>gal.appendChild(criarFoto(s,f,k)));
+  else gal.appendChild(placeholder());
+  moldura.appendChild(gal);
+  if(fotos.length>1){
+    const pontos=document.createElement("div");
+    pontos.className="pontos";
+    fotos.forEach((_,k)=>pontos.insertAdjacentHTML("beforeend",`<i class="${k===0?'on':''}"></i>`));
+    moldura.appendChild(pontos);
+    const dots=pontos.querySelectorAll("i");
+    gal.addEventListener("scroll",()=>{
+      const n=Math.round(gal.scrollLeft/gal.clientWidth);
+      dots.forEach((d,k)=>d.classList.toggle("on",k===n));
+    });
+  }
+  card.appendChild(moldura);
+  const det=document.createElement("div");
+  det.className="detalhes";
+  det.innerHTML=`
+    <div class="linha"><h3>${s.nome}</h3>
+      <span class="preco ${s.preco?'':'consulta'}">${s.preco||"Preço a consultar"}</span></div>
+    <p>${s.descricao||""}</p>
+    <a class="btn" href="${linkWhats(msgServico(s))}" target="_blank" rel="noopener">Marcar</a>`;
+  card.appendChild(det);
+  return card;
+}
+
+const cats=[...new Set(servicos.map(s=>s.categoria))];
+const nav=document.getElementById("categorias");
+const main=document.getElementById("catalogo");
+
+cats.forEach((cat,ci)=>{
+  const b=document.createElement("button");
+  b.className="cat"+(ci===0?" ativa":"");
+  b.textContent=cat;
+  b.onclick=()=>document.getElementById("cat-"+ci).scrollIntoView({behavior:"smooth"});
+  nav.appendChild(b);
+
+  const h=document.createElement("h2");
+  h.className="titulo-cat"; h.id="cat-"+ci; h.textContent=cat;
+  main.appendChild(h); revelar(h);
+  const area=document.createElement("div");
+  main.appendChild(area);
+
+  let ultimoGrupo=null, grade=null, painel=null;
+  servicos.filter(s=>s.categoria===cat).forEach(s=>{
+    if(s.grupo && s.grupo!==ultimoGrupo){
+      let g;
+      const m=s.grupoDestaque && s.grupo.match(/^(.*?)\s+(\d[\d.]*)\s*MT$/i);
+      if(m){ g=document.createElement("div"); g.className="faixa"; g.innerHTML=`<span class="t">${m[1]}</span><span class="p">${m[2]}<small>MT</small></span>`; }
+      else { g=document.createElement("h3"); g.className="grupo"; g.textContent=s.grupo; }
+      area.appendChild(g); revelar(g);
+      ultimoGrupo=s.grupo; grade=null; painel=null;
+    }
+    if(s.semFotos){
+      if(!painel){ painel=document.createElement("div"); painel.className="painel"; area.appendChild(painel); revelar(painel); grade=null; }
+      painel.appendChild(linhaPainel(s)); return;
+    }
+    if(!grade){ grade=document.createElement("div"); grade.className="grade"; area.appendChild(grade); painel=null; }
+    const c=cartao(s); grade.appendChild(c); revelar(c);
+  });
+});
+
+const mais=document.createElement("div");
+mais.className="mais";
+mais.innerHTML=`<h3>E muito mais…</h3><p>Não encontraste o que procuras? Pergunta-nos.</p>
+  <a class="btn" target="_blank" rel="noopener" href="${linkWhats(`Olá! Vi o catálogo da ${NOME_SALAO} e quero perguntar por um serviço.`)}">Falar connosco</a>`;
+main.appendChild(mais); revelar(mais);
+
+const botoes=nav.querySelectorAll(".cat");
+addEventListener("scroll",()=>{
+  let atual=0;
+  cats.forEach((_,i)=>{ if(document.getElementById("cat-"+i).getBoundingClientRect().top<160) atual=i; });
+  botoes.forEach((b,i)=>b.classList.toggle("ativa",i===atual));
+});
+</script>
+</body>
+</html>
